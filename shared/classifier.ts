@@ -244,7 +244,7 @@ export function classifyStage0(input: Stage0Input): Stage0Classification {
       effort: "low",
       stage: "stage0",
       confidence: "high",
-      reason: "Empty draft defaults to fast everyday tier (Sonnet 5.6 · low)",
+      reason: "Empty draft defaults to free everyday tier (DeepSeek Free · low)",
       signals: ["empty-draft"],
       scores,
       latencyMs: Math.max(0.1, Number((nowMs() - started).toFixed(2))),

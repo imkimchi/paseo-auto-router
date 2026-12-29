@@ -331,7 +331,8 @@ function buildProviderSnapshot(
       detail: errText.replace(/\s+/g, " ").slice(0, 110),
     };
   }
-  if (rep?.status === "unavailable" && rep.problem?.kind === "expired") {
+  if (rep?.status === "unavailable") {
+    const kind = rep.problem?.kind ?? "unavailable";
     return {
       providerId,
       label,
@@ -339,7 +340,7 @@ function buildProviderSnapshot(
       remainingPct: 0,
       weeklyRemainingPct: null,
       resetsAt: null,
-      detail: "auth expired",
+      detail: `unavailable (${kind})`,
     };
   }
 

@@ -36,11 +36,11 @@ function parseAutoMeta(meta: Readonly<Record<string, JsonValue>> | undefined): A
 }
 
 const ESCALATION_TIERS: readonly { tier: TierId; title: string; subtitle: string }[] = [
-  { tier: "casual", title: "Casual · Sonnet 5.6 (low)", subtitle: "일상 질문 · 빠른 응답" },
+  { tier: "casual", title: "Casual · DeepSeek Free (low)", subtitle: "일상 질문 · 일반 검색 ($0 무료)" },
   { tier: "worker", title: "Worker · DeepSeek (med)", subtitle: "단일 파일 코딩 · 스크립트" },
   { tier: "orchestrator", title: "Orchestrator · Neon (high)", subtitle: "멀티스텝 설계 · 리서치 · 구현" },
-  { tier: "review", title: "Review · Opus 5.6 (med)", subtitle: "코드 리뷰 · 난제 디버깅" },
-  { tier: "design", title: "Design · Fable 5.2 (med)", subtitle: "UI/UX · 비주얼 개선" },
+  { tier: "review", title: "Review · Opus / Neon", subtitle: "코드 리뷰 · 난제 디버깅" },
+  { tier: "design", title: "Design · Fable / Neon", subtitle: "UI/UX · 비주얼 개선" },
 ];
 
 function AutoRouterPopover({ theme, agentId, close }: PluginComposerPillPopoverProps) {

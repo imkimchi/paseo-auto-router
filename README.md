@@ -13,11 +13,11 @@ Zero-picker automatic routing plugin for [Paseo](https://paseo.sh) (`>=0.22.3`).
 
 | Tier | Intent | Default Effort | Fallback Chain |
 |---|---|---|---|
-| `casual` | Everyday Q&A, explanations, translation, writing | `low` | `claude` Sonnet 5.6 → `claude-2` Sonnet 5.6 → `opencode` DeepSeek UltraFast → `antigravity` Neon |
-| `worker` | Single-file edits, scripts, SQL, regex, unit tests | `medium` | `opencode` DeepSeek UltraFast → `codebuddy` DeepSeek → `claude` Sonnet 5.6 |
-| `orchestrator` | Multi-step engineering, architecture, research + build | `high` | `antigravity` Neon → `antigravity-3` Neon → `antigravity-2` Neon → `claude` Opus 5.6 |
-| `review` | Code review, security audit, root-cause debugging | `medium` / `high` | `claude` Opus 5.6 → `claude-2` Opus 5.6 → `antigravity` Neon |
-| `design` | Visual UI/UX design, layout, styling, palettes | `medium` | `claude` Fable 5.2 → `claude-2` Fable 5.2 → `antigravity` Neon |
+| `casual` | Everyday Q&A, general search, explanations, translation | `low` | `opencode` DeepSeek Free ($0) → `opencode` Muse Ember Free → `opencode` Hy4.1 Flash Free → `claude-2` Sonnet 5.6 → `antigravity` Neon |
+| `worker` | Single-file edits, scripts, SQL, regex, unit tests | `medium` | `opencode` DeepSeek UltraFast → `opencode` DeepSeek Free → `codebuddy` DeepSeek → `claude-2` Sonnet 5.6 |
+| `orchestrator` | Multi-step engineering, architecture, research + build | `high` | `antigravity` Neon → `antigravity-3` Neon → `antigravity-2` Neon → `claude-2` Opus 5.6 → `opencode` DeepSeek Free |
+| `review` | Code review, security audit, root-cause debugging | `medium` / `high` | `claude` Opus 5.6 → `claude-2` Opus 5.6 → `antigravity` Neon → `opencode` DeepSeek Free |
+| `design` | Visual UI/UX design, layout, styling, palettes | `medium` | `claude` Fable 5.2 → `claude-2` Fable 5.2 → `antigravity` Neon → `opencode` DeepSeek Free |
 
 ## Manual Overrides & Slash Commands
 
