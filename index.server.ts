@@ -22,6 +22,8 @@ import {
   getQuotaRefreshedAtIso,
   getQuotaSnapshots,
   isCandidateUnavailable,
+  isRuntimeSubscriptionError,
+  markProviderRuntimeError,
   refreshQuotaCache,
   resolveCandidateForTier,
   setProviderEnabled,
@@ -342,6 +344,16 @@ export default function contribute(server: PluginServerContext) {
       console.error("[auto-router] create.before failed:", err);
       return;
     }
+  });
+
+  server.addHook("agent.turn.after", async (event) => {
+    if (event.outcome.kind !== "failed") return;
+    const errText = [event.outcome.error?.code ?? "", event.outcome.error?.message ?? ""].filter(Boolean).join(": ");
+    if (!errText || !isRuntimeSubscriptionError(errText)) return;
+    const { provider } = parseProviderModel(event.agent.provider);
+    if (!provider) return;
+    markProviderRuntimeError(provider, errText);
+    console.log(`[auto-router] marked provider ${provider} unavailable from turn failure: ${errText.slice(0, 140)}`);
   });
 
   return () => {

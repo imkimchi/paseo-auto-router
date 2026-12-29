@@ -67,7 +67,20 @@ const PROVIDER_LABELS: Record<string, string> = {
 };
 
 const UNAVAILABLE_RE =
-  /verification\s+required|eligibility\s+check\s+failed|verify\s+your\s+account|failed\s+to\s+authenticate|oauth\s+session\s+expired|not\s+logged\s+in/i;
+  /verification\s+required|eligibility\s+check\s+failed|verify\s+your\s+account|failed\s+to\s+authenticate|oauth\s+session\s+expired|not\s+logged\s+in|oauth_org_not_allowed|can'?t\s+use\s+your\s+claude\s+subscription|plan\s+has\s+ended|payment\s+is\s+past\s+due/i;
+
+const runtimeProviderErrors = new Map<string, { until: number; detail: string }>();
+
+export function markProviderRuntimeError(providerId: string, detail: string, durationMs = 60 * 60_000): void {
+  runtimeProviderErrors.set(providerId, {
+    until: Date.now() + durationMs,
+    detail: detail.replace(/\s+/g, " ").slice(0, 120),
+  });
+}
+
+export function isRuntimeSubscriptionError(text: string): boolean {
+  return UNAVAILABLE_RE.test(text);
+}
 
 let cachedState: InternalQuotaState = {
   providers: new Map(),
@@ -539,10 +552,29 @@ export async function ensureFreshQuota(paseo?: PaseoApi | null, force = false): 
 }
 
 export function getQuotaSnapshots(): ProviderQuotaSnapshot[] {
+  const now = Date.now();
   const ordered = ["claude", "claude-2", "antigravity", "antigravity-3", "antigravity-2", "opencode", "codebuddy"];
   const result: ProviderQuotaSnapshot[] = [];
   for (const id of ordered) {
     const snap = cachedState.providers.get(id);
+    if (snap && (snap.status === "disabled" || snap.enabled === false)) {
+      result.push(snap);
+      continue;
+    }
+    const rtErr = runtimeProviderErrors.get(id);
+    if (rtErr && rtErr.until > now) {
+      result.push({
+        providerId: id,
+        label: PROVIDER_LABELS[id] ?? id,
+        status: "error",
+        enabled: true,
+        remainingPct: 0,
+        weeklyRemainingPct: null,
+        resetsAt: null,
+        detail: rtErr.detail,
+      });
+      continue;
+    }
     if (snap) result.push(snap);
   }
   return result;
@@ -558,6 +590,10 @@ export function isCandidateUnavailable(candidate: RouteCandidate): string | null
     return `${snap.label} disabled (off)`;
   }
   const now = Date.now();
+  const rtErr = runtimeProviderErrors.get(candidate.provider);
+  if (rtErr && rtErr.until > now) {
+    return `${PROVIDER_LABELS[candidate.provider] ?? candidate.provider} error (${rtErr.detail})`;
+  }
   const key = `${candidate.provider}/${candidate.model}`;
   const errCd = cachedState.errorCooldownKeys.get(key);
   if (errCd && errCd.until > now) {

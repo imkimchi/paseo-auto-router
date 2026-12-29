@@ -271,22 +271,6 @@ export const DEFAULT_TIER_CHAINS: Record<TierId, RouteCandidate[]> = {
   ],
   review: [
     {
-      provider: "claude",
-      model: "claude-opus-5-6",
-      label: "Opus 5.6",
-      modeId: "plan",
-      thinkingOptionId: "medium",
-      supportedEfforts: ["low", "medium", "high", "xhigh"],
-    },
-    {
-      provider: "claude-2",
-      model: "claude-opus-5-6",
-      label: "Opus 5.6 (2)",
-      modeId: "plan",
-      thinkingOptionId: "medium",
-      supportedEfforts: ["low", "medium", "high", "xhigh"],
-    },
-    {
       provider: "antigravity",
       model: "gemini-4-neon",
       label: "Neon",
@@ -310,24 +294,24 @@ export const DEFAULT_TIER_CHAINS: Record<TierId, RouteCandidate[]> = {
       thinkingOptionId: "high",
       supportedEfforts: ["low", "high"],
     },
-  ],
-  design: [
     {
       provider: "claude",
-      model: "claude-fable-5-2",
-      label: "Fable 5.2",
+      model: "claude-opus-5-6",
+      label: "Opus 5.6",
       modeId: "plan",
       thinkingOptionId: "medium",
       supportedEfforts: ["low", "medium", "high", "xhigh"],
     },
     {
       provider: "claude-2",
-      model: "claude-fable-5-2",
-      label: "Fable 5.2 (2)",
+      model: "claude-opus-5-6",
+      label: "Opus 5.6 (2)",
       modeId: "plan",
       thinkingOptionId: "medium",
       supportedEfforts: ["low", "medium", "high", "xhigh"],
     },
+  ],
+  design: [
     {
       provider: "antigravity",
       model: "gemini-4-neon",
@@ -351,6 +335,22 @@ export const DEFAULT_TIER_CHAINS: Record<TierId, RouteCandidate[]> = {
       modeId: "build",
       thinkingOptionId: "high",
       supportedEfforts: ["low", "high"],
+    },
+    {
+      provider: "claude",
+      model: "claude-fable-5-2",
+      label: "Fable 5.2",
+      modeId: "plan",
+      thinkingOptionId: "medium",
+      supportedEfforts: ["low", "medium", "high", "xhigh"],
+    },
+    {
+      provider: "claude-2",
+      model: "claude-fable-5-2",
+      label: "Fable 5.2 (2)",
+      modeId: "plan",
+      thinkingOptionId: "medium",
+      supportedEfforts: ["low", "medium", "high", "xhigh"],
     },
   ],
 };
