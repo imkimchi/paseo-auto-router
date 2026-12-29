@@ -1,0 +1,9 @@
+{
+  "id": "auto-router",
+  "name": "Auto router",
+  "description": "Zero-picker automatic routing across models, reasoning effort levels, and live quota fallbacks while preserving prompt caches.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.22.3"
+  }
+}
